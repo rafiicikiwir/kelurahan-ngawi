@@ -74,15 +74,9 @@ Sistem administrasi kependudukan, layanan surat, dan keuangan kelurahan berbasis
    php artisan key:generate
    ```
 
-4. **Sesuaikan `.env`**
+4. **Siapkan database MySQL**
 
-   Paling cepat pakai SQLite (bawaan `.env.example`):
-
-   ```bash
-   php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
-   ```
-
-   Atau pakai MySQL:
+   Buat database `kelurahan_ngawi` lebih dulu (Laragon: menu Database, atau lewat phpMyAdmin), lalu sesuaikan `.env`:
 
    ```env
    APP_NAME="SIKEL Kelurahan Ngawi"
@@ -96,7 +90,11 @@ Sistem administrasi kependudukan, layanan surat, dan keuangan kelurahan berbasis
    DB_PASSWORD=
    ```
 
-   Kalau memakai MySQL, buat dulu database `kelurahan_ngawi` (misal lewat Laragon/phpMyAdmin). Kalau SQLite, pastikan baris `DB_CONNECTION=sqlite` di `.env` dan baris `DB_DATABASE`/`DB_HOST` MySQL dihapus atau dikomentari.
+   Tidak punya MySQL? `.env.example` secara bawaan memakai SQLite, cukup buat file databasenya lalu biarkan `.env` apa adanya:
+
+   ```bash
+   php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
+   ```
 
 5. **Jalankan migrasi & seeder**
 
