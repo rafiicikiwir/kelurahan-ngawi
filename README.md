@@ -49,16 +49,18 @@ Sistem administrasi kependudukan, layanan surat, dan keuangan kelurahan berbasis
 - **PHP** >= 8.4
 - **Composer** >= 2.x
 - **Node.js** >= 20.x & npm
-- **Database** MySQL 8.x / MariaDB 10.x / PostgreSQL 15.x
+- **Database** MySQL 8.x / MariaDB 10.x (atau SQLite untuk sekadar mencoba)
 - **Web Server** Apache / Nginx
 
 ### Langkah Instalasi
 
 1. **Clone repository**
    ```bash
-   git clone https://github.com/your-org/kelurahan-ngawi.git
+   git clone https://github.com/rafiicikiwir/kelurahan-ngawi.git
    cd kelurahan-ngawi
    ```
+
+   Repository masih **private**. Untuk bisa clone, minta pemilik menambahkanmu lewat **Settings → Collaborators** (role minimal **Read**) lalu terima undangan di email/notifikasi GitHub. Tanpa itu, clone akan gagal di autentikasi.
 
 2. **Install dependencies**
    ```bash
@@ -73,9 +75,18 @@ Sistem administrasi kependudukan, layanan surat, dan keuangan kelurahan berbasis
    ```
 
 4. **Sesuaikan `.env`**
+
+   Paling cepat pakai SQLite (bawaan `.env.example`):
+
+   ```bash
+   php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
+   ```
+
+   Atau pakai MySQL:
+
    ```env
    APP_NAME="SIKEL Kelurahan Ngawi"
-   APP_URL=http://localhost
+   APP_URL=http://localhost:8000
 
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
@@ -85,22 +96,30 @@ Sistem administrasi kependudukan, layanan surat, dan keuangan kelurahan berbasis
    DB_PASSWORD=
    ```
 
+   Kalau memakai MySQL, buat dulu database `kelurahan_ngawi` (misal lewat Laragon/phpMyAdmin). Kalau SQLite, pastikan baris `DB_CONNECTION=sqlite` di `.env` dan baris `DB_DATABASE`/`DB_HOST` MySQL dihapus atau dikomentari.
+
 5. **Jalankan migrasi & seeder**
+
    ```bash
    php artisan migrate --seed
    ```
 
-6. **Build frontend assets**
+   Seeder sekaligus membuat peran, izin, profil kelurahan, dan akun default, jadi `shield:generate` tidak perlu dijalankan.
+
+6. **Buat symlink storage** (wajib agar file upload seperti bukti kas dan logo tampil)
+
+   ```bash
+   php artisan storage:link
+   ```
+
+7. **Build frontend assets**
+
    ```bash
    npm run build
    ```
 
-7. **Generate Shield permissions**
-   ```bash
-   php artisan shield:generate --all
-   ```
-
 8. **Jalankan server development**
+
    ```bash
    php artisan serve
    ```
@@ -111,9 +130,17 @@ Sistem administrasi kependudukan, layanan surat, dan keuangan kelurahan berbasis
 
 ### Login Default
 
-Setelah seeder:
-- **Email:** `admin@kelurahan-ngawi.id`
-- **Password:** `password`
+Dibuat oleh `DatabaseSeeder` untuk keperluan pengembangan:
+
+| Peran | Email | Password |
+| --- | --- | --- |
+| Super Admin | `superadmin@ngawi.com` | `superadmin123` |
+| Admin | `admin@ngawi.com` | `admin123` |
+| Lurah | `lurah@ngawi.com` | `lurah123` |
+| Kepala RW 01 | `rw@ngawi.com` | `rw123` |
+| Kepala RT 01 | `rt01@ngawi.com` | `rt123` |
+| Kepala RT 02 | `rt02@ngawi.com` | `rt123` |
+| Kader RW 01 | `kader@ngawi.com` | `kader123` |
 
 ⚠️ **Segera ubah password default di production!**
 
@@ -181,11 +208,6 @@ Custom styling: `resources/views/filament/panel-styles.blade.php`
 ---
 
 ## 🔧 Maintenance
-
-### Backup Database
-```bash
-php artisan db:backup
-```
 
 ### Clear Cache
 ```bash
