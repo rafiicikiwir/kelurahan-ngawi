@@ -136,23 +136,6 @@ Setelah seeder:
 
 ---
 
-## 🧪 Testing
-
-```bash
-# Jalankan semua test
-php artisan test
-
-# Dengan coverage (opsional)
-php artisan test --coverage
-
-# Test spesifik
-php artisan test --filter=FullSystemSmokeTest
-```
-
-**Status:** ✅ 142 tests, 446 assertions — semua passing
-
----
-
 ## 🎨 Styling & UI
 
 - **Framework:** Tailwind CSS 4.x via Vite
@@ -174,17 +157,12 @@ Custom styling: `resources/views/filament/panel-styles.blade.php`
 
 2. **Sesuaikan schema** di `app/Filament/Resources/Bansos/Schemas/`
 
-3. **Test**
-   ```bash
-   php artisan test
-   ```
-
-4. **Format code**
+3. **Format code**
    ```bash
    vendor/bin/pint
    ```
 
-5. **Commit**
+4. **Commit**
    ```bash
    git add .
    git commit -m "feat: tambah resource Bansos"
