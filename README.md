@@ -60,8 +60,6 @@ Sistem administrasi kependudukan, layanan surat, dan keuangan kelurahan berbasis
    cd kelurahan-ngawi
    ```
 
-   Repository masih **private**. Untuk bisa clone, minta pemilik menambahkanmu lewat **Settings → Collaborators** (role minimal **Read**) lalu terima undangan di email/notifikasi GitHub. Tanpa itu, clone akan gagal di autentikasi.
-
 2. **Install dependencies**
    ```bash
    composer install
